@@ -1,0 +1,9 @@
+{
+  "name": "generateAnalysis",
+  "version": "1.0.0",
+  "description": "Signal analysis cloud function (CloudBase AI)",
+  "main": "index.js",
+  "dependencies": {
+    "@cloudbase/node-sdk": "^3.16.0"
+  }
+}

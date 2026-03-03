@@ -1,0 +1,35 @@
+<view class="page">
+  <view class="card">
+    <text class="title">隐私政策与数据说明</text>
+    <text class="section-title">1. 数据来源与使用目的</text>
+    <text class="section-text">
+      - 您在本小程序中输入的文字内容、上传的聊天截图，仅用于生成本次的 AI 分析结果，不会对外公开展示。
+      - 我们不会将您的聊天内容用于向您推送广告或其他无关服务。
+    </text>
+
+    <text class="section-title">2. 存储与保留时间</text>
+    <text class="section-text">
+      - 聊天文字与截图会在云函数运行过程中被临时处理，用于调用 AI 模型完成分析。
+      - 当前版本不主动对单个用户的具体对话内容做长期归档，分析完成后仅保留必要的日志信息，用于排查故障与提升服务稳定性。
+    </text>
+
+    <text class="section-title">3. 第三方服务</text>
+    <text class="section-text">
+      - 本小程序基于微信云开发与腾讯云混元大模型提供 AI 能力，相关服务可能会在合规前提下处理您的请求数据。
+      - 第三方服务提供方将遵守其各自的隐私政策与合规要求。
+    </text>
+
+    <text class="section-title">4. 您的选择与注意事项</text>
+    <text class="section-text">
+      - 请勿上传包含身份证号、银行卡号、家庭住址等高度敏感的个人隐私信息，也不要上传涉黄、涉政、暴力等违法违规内容。
+      - 如您不同意本隐私说明或对数据处理有顾虑，可以停止使用本小程序。
+    </text>
+
+    <text class="section-title">5. 风险提示</text>
+    <text class="section-text">
+      - 本小程序的分析结果由 AI 模型根据当前文本/截图语境自动生成，可能存在理解偏差或不完整之处，仅供娱乐与参考。
+      - 结果不构成心理咨询、法律、医疗、财务等专业建议，请勿仅凭分析结果做出重大决策，如有需要请咨询相关领域专业人士。
+    </text>
+  </view>
+</view>
+

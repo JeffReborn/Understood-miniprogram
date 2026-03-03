@@ -1,0 +1,174 @@
+<!-- Case 1: parsed JSON -->
+<view wx:if="{{analysis}}" class="page">
+
+  <!-- Safety flag (sensitive only) -->
+  <view wx:if="{{analysis.safety_flags.sensitive}}" class="card card-warn">
+    <text class="card-title">内容提示</text>
+    <text class="body-text">{{analysis.safety_flags.reason}}</text>
+    <text class="body-text">如涉及心理健康、人身安全等问题，请优先寻求线下专业机构或官方渠道的帮助，本工具仅能提供一般性文字建议。</text>
+  </view>
+
+  <!-- 语境匹配度 -->
+  <view class="card" wx:if="{{analysis.scenario_match}}">
+    <text class="card-title">语境匹配度</text>
+    <view class="match-row">
+      <text class="match-label">当前选择</text>
+      <text class="match-value">{{selectedScenarioZh}}</text>
+    </view>
+    <view class="match-row">
+      <text class="match-label">内容更贴近</text>
+      <text class="match-value">{{inferredScenarioZh}}</text>
+    </view>
+    <view class="match-row">
+      <text class="match-label">匹配度</text>
+      <text class="match-value match-score" style="color:{{themeColor}};">{{analysis.scenario_match.match_score}}%</text>
+    </view>
+    <text wx:if="{{analysis.scenario_match.comment}}" class="match-comment">{{analysis.scenario_match.comment}}</text>
+    <view wx:if="{{scenarioMatchLow}}" class="match-low-warn">
+      <text class="match-low-text">该聊天内容和当前语境匹配度过低，为保证分析准确性，请选择正确语境。</text>
+    </view>
+  </view>
+
+  <!-- Summary -->
+  <view class="card">
+    <text class="card-title">这段话说的是</text>
+    <text class="body-text">{{analysis.input_summary || '—'}}</text>
+  </view>
+
+  <!-- Signal Scores — progress bars, color = themeColor -->
+  <view class="card">
+    <text class="card-title">语气与关系信号</text>
+
+    <view class="score-row">
+      <text class="score-label">语气强度</text>
+      <view class="score-track">
+        <view class="score-fill" style="width:{{scoreWidths.tone_intensity}}; background-color:{{themeColor}};"></view>
+      </view>
+      <text class="score-num">{{analysis.signal_scores.tone_intensity}}</text>
+    </view>
+
+    <view class="score-row">
+      <text class="score-label">亲近感</text>
+      <view class="score-track">
+        <view class="score-fill" style="width:{{scoreWidths.warmth}}; background-color:{{themeColor}};"></view>
+      </view>
+      <text class="score-num">{{analysis.signal_scores.warmth}}</text>
+    </view>
+
+    <view class="score-row">
+      <text class="score-label">疏远感</text>
+      <view class="score-track">
+        <view class="score-fill" style="width:{{scoreWidths.distance}}; background-color:{{themeColor}};"></view>
+      </view>
+      <text class="score-num">{{analysis.signal_scores.distance}}</text>
+    </view>
+
+    <view class="score-row">
+      <text class="score-label">压力感</text>
+      <view class="score-track">
+        <view class="score-fill" style="width:{{scoreWidths.pressure}}; background-color:{{themeColor}};"></view>
+      </view>
+      <text class="score-num">{{analysis.signal_scores.pressure}}</text>
+    </view>
+  </view>
+
+  <!-- Interpreted Signals — semi-transparent themed tags -->
+  <view class="card">
+    <text class="card-title">可能的意思</text>
+    <view class="tag-row">
+      <text class="tag-label">情绪倾向</text>
+      <text class="tag-value" style="background-color:{{themeLight}}; color:{{themeColor}};">{{analysis.interpreted_signals.emotion_tendency}}</text>
+    </view>
+    <view class="tag-row">
+      <text class="tag-label">责任推卸</text>
+      <text class="tag-value" style="background-color:{{themeLight}}; color:{{themeColor}};">{{analysis.interpreted_signals.responsibility_shift}}</text>
+    </view>
+    <view class="tag-row">
+      <text class="tag-label">边界信号</text>
+      <text class="tag-value" style="background-color:{{themeLight}}; color:{{themeColor}};">{{analysis.interpreted_signals.boundary_signal}}</text>
+    </view>
+  </view>
+
+  <!-- Plain Language -->
+  <view class="card">
+    <text class="card-title">说白了可能是</text>
+    <block wx:if="{{analysis.plain_language && analysis.plain_language.length > 0}}">
+      <view wx:for="{{analysis.plain_language}}" wx:key="*this" class="bullet-row">
+        <text class="bullet" style="color:{{themeColor}};">·</text>
+        <text class="bullet-text">{{item}}</text>
+      </view>
+    </block>
+    <text wx:else class="empty-hint">暂无</text>
+  </view>
+
+  <!-- What to Verify -->
+  <view class="card">
+    <text class="card-title">可以再想想这些</text>
+    <block wx:if="{{analysis.what_to_verify && analysis.what_to_verify.length > 0}}">
+      <view wx:for="{{analysis.what_to_verify}}" wx:key="*this" class="bullet-row">
+        <text class="bullet" style="color:{{themeColor}};">·</text>
+        <text class="bullet-text">{{item}}</text>
+      </view>
+    </block>
+    <text wx:else class="empty-hint">暂无</text>
+  </view>
+
+  <!-- Reply Templates -->
+  <view class="card">
+    <text class="card-title">可以这么回（仅供参考）</text>
+
+    <text class="tpl-label">低风险</text>
+    <block wx:if="{{analysis.safe_reply_templates && analysis.safe_reply_templates.low_risk && analysis.safe_reply_templates.low_risk.length > 0}}">
+      <view wx:for="{{analysis.safe_reply_templates.low_risk}}" wx:key="*this"
+        class="tpl-item" style="border-left-color:{{themeColor}};">
+        <text class="tpl-text">{{item}}</text>
+      </view>
+    </block>
+    <text wx:else class="empty-hint">暂无</text>
+
+    <text class="tpl-label">平衡</text>
+    <block wx:if="{{analysis.safe_reply_templates && analysis.safe_reply_templates.balanced && analysis.safe_reply_templates.balanced.length > 0}}">
+      <view wx:for="{{analysis.safe_reply_templates.balanced}}" wx:key="*this"
+        class="tpl-item" style="border-left-color:{{themeColor}};">
+        <text class="tpl-text">{{item}}</text>
+      </view>
+    </block>
+    <text wx:else class="empty-hint">暂无</text>
+
+    <text class="tpl-label">明确表态</text>
+    <block wx:if="{{analysis.safe_reply_templates && analysis.safe_reply_templates.assertive && analysis.safe_reply_templates.assertive.length > 0}}">
+      <view wx:for="{{analysis.safe_reply_templates.assertive}}" wx:key="*this"
+        class="tpl-item" style="border-left-color:{{themeColor}};">
+        <text class="tpl-text">{{item}}</text>
+      </view>
+    </block>
+    <text wx:else class="empty-hint">暂无</text>
+  </view>
+
+  <!-- 换一段再分析 -->
+  <view class="action-wrap">
+    <button class="btn-reanalyze" hover-class="btn-reanalyze-hover" bindtap="goReanalyze">换一段再分析</button>
+  </view>
+
+  <!-- Disclaimer — always shown -->
+  <view class="disclaimer">
+    <text>{{analysis.disclaimer}}</text>
+  </view>
+
+</view>
+
+<!-- Case 2: raw text fallback -->
+<view wx:elif="{{raw_text}}" class="page">
+  <view class="card card-warn">
+    <text class="card-title">解析失败 · 模型原始返回</text>
+    <text class="body-text">{{raw_text}}</text>
+  </view>
+  <view class="disclaimer">
+    <text>本结果仅供娱乐与参考，分析内容基于模型对当前文本/截图语境的自动推断，可能存在偏差或不完整之处，不可替代专业心理咨询、法律、医疗等建议，请结合实际情况自行判断。</text>
+  </view>
+</view>
+
+<!-- Case 3: waiting for eventChannel -->
+<view wx:else class="loading-wrap">
+  <text class="loading-text">正在帮你拆解潜台词…</text>
+</view>

@@ -1,0 +1,10 @@
+page {
+  font-family: 'PingFang SC', -apple-system, BlinkMacSystemFont, sans-serif;
+  background: linear-gradient(135deg, #FFFDF0 0%, #FFF5C2 100%);
+  min-height: 100vh;
+  color: #666666;
+  font-size: 28rpx;
+  line-height: 1.68;
+  letter-spacing: 0.5rpx;
+  box-sizing: border-box;
+}

@@ -1,0 +1,15 @@
+# 微信开发者工具本地配置（每人不同，不提交）
+project.private.config.json
+
+# 依赖
+node_modules/
+
+# 云函数依赖（上传时由工具自动安装，可不入库）
+cloudfunctions/**/node_modules/
+
+# 系统与编辑器
+.DS_Store
+.idea/
+*.log
+.env
+.env.*

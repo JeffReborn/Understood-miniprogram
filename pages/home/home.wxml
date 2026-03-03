@@ -1,0 +1,83 @@
+<view class="page">
+
+  <!-- ── 输入方式 Tab（奶酪浮雕） ── -->
+  <view class="card card-theme-{{scenario}} {{loading ? 'card-disabled' : ''}}">
+    <text class="label">输入方式</text>
+    <view class="tab-wrap {{loading ? 'pill-wrap-disabled' : ''}}">
+      <view
+        class="tab-thumb"
+        style="transform:{{tabTransform}}; background: linear-gradient(180deg, {{themeColor}} 0%, {{themeDark}} 100%);"
+      ></view>
+      <view class="tab-opt {{inputMode==='image' ? 'tab-opt-on' : ''}}" bindtap="setInputMode" data-mode="image">图片上传</view>
+      <view class="tab-opt {{inputMode==='text' ? 'tab-opt-on' : ''}}" bindtap="setInputMode" data-mode="text">文字输入</view>
+    </view>
+  </view>
+
+  <!-- ── 文字输入：粘贴对话内容 ── -->
+  <view wx:if="{{inputMode==='text'}}" class="card card-theme-{{scenario}} {{loading ? 'card-disabled' : ''}}">
+    <text class="label">粘贴对话内容</text>
+    <text class="hint">把对方发给你的一段话贴上来，看看可能的意思（仅供娱乐）</text>
+    <textarea
+      class="textarea"
+      placeholder="请粘贴 1~6 行文字，不超过 600 字"
+      placeholder-style="color:#CCCCCC; font-size:28rpx;"
+      maxlength="600"
+      bindinput="onInput"
+      value="{{inputText}}"
+      disabled="{{loading}}"
+    />
+    <text class="char-count">{{inputText.length}} / 600</text>
+  </view>
+
+  <!-- ── 图片上传：虚线框 + 相机图标 ── -->
+  <view wx:if="{{inputMode==='image'}}" class="card card-theme-{{scenario}} {{loading ? 'card-disabled' : ''}}">
+    <text class="label">上传对话截图</text>
+    <view
+      class="upload-area {{hasImage ? 'upload-area-has' : ''}}"
+      bindtap="onUploadTap"
+    >
+      <block wx:if="{{!hasImage}}">
+        <text class="upload-icon">📷</text>
+        <text class="upload-tip">点击上传对话截图</text>
+        <text class="upload-hint">支持识别截图中的聊天内容</text>
+      </block>
+      <block wx:else>
+        <image class="upload-preview" src="{{imagePreviewUrl}}" mode="aspectFit" />
+        <text class="upload-rechoose" catchtap="clearImage">重新选择</text>
+      </block>
+    </view>
+    <text class="privacy-hint">对话内容仅用于本次 AI 分析，不会公开展示，请勿上传含隐私、敏感或违法内容。</text>
+  </view>
+
+  <!-- ── Scenario pill selector ── -->
+  <view class="card card-theme-{{scenario}} {{loading ? 'card-disabled' : ''}}">
+    <text class="label">场景选择</text>
+    <view class="pill-wrap {{loading ? 'pill-wrap-disabled' : ''}}">
+      <view
+        class="pill-thumb"
+        style="transform:{{pillTransform}}; background: linear-gradient(180deg, {{themeColor}} 0%, {{themeDark}} 100%);"
+      ></view>
+      <view class="pill-opt {{scenario==='workplace'    ? 'pill-opt-on' : ''}}" bindtap="setScenario" data-val="workplace">🥦 职场</view>
+      <view class="pill-opt {{scenario==='social'       ? 'pill-opt-on' : ''}}" bindtap="setScenario" data-val="social">🍹 社交</view>
+      <view class="pill-opt {{scenario==='relationship' ? 'pill-opt-on' : ''}}" bindtap="setScenario" data-val="relationship">💕 情感</view>
+    </view>
+  </view>
+
+  <!-- ── Actions ── -->
+  <button
+    class="btn-primary btn-primary-{{scenario}}"
+    hover-class="btn-primary-hover"
+    style="background: linear-gradient(180deg, {{themeColor}} 0%, {{themeDark}} 100%);"
+    bindtap="submit"
+    loading="{{loading}}"
+    disabled="{{loading}}"
+  >{{loading ? '正在帮你拆解潜台词…' : '开始分析'}}</button>
+
+  <text wx:if="{{errMsg}}" class="err-msg">{{errMsg}}</text>
+
+  <view class="home-disclaimer">
+    <text class="home-disclaimer-text">本工具仅供娱乐与参考，不构成专业心理、情感或职场意见，请结合实际情况自行判断。</text>
+    <text class="home-privacy-link" bindtap="goPrivacy">查看隐私政策</text>
+  </view>
+
+</view>
