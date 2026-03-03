@@ -1,5 +1,7 @@
 # 微信开发者工具本地配置（每人不同，不提交）
 project.private.config.json
+# 项目配置含 AppID，不提交到公开仓库；请使用 project.config.example.json 复制后填写
+project.config.json
 
 # 依赖
 node_modules/

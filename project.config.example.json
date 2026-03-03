@@ -2,7 +2,7 @@
   "description": "Interpersonal Signal Analyzer Mini Program",
   "miniprogramRoot": "",
   "cloudfunctionRoot": "cloudfunctions/",
-  "appid": "wxf49c478a4e5d07ca",
+  "appid": "请替换为你的小程序 AppID",
   "projectname": "signal-analyzer",
   "compileType": "miniprogram",
   "libVersion": "latest",
